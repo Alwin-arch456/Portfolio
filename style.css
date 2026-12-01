@@ -1085,6 +1085,8 @@ body.nav-locked { overflow: hidden; }
 }
 .case-intro .lead { margin-bottom: 0; max-width: 26ch; }
 .case-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.case-link { color: var(--fg); border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: color 0.2s; }
+.case-link:hover { color: var(--accent); }
 .case-cta-end { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 96px; }
 
 .case-shot { margin-bottom: 110px; }
@@ -1109,7 +1111,7 @@ body.nav-locked { overflow: hidden; }
 .case-terms { margin-top: 28px; grid-template-columns: 190px 1fr; }
 .case-terms dt { color: var(--fg); }
 
-.case-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 62ch; }
+.case-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 62ch; margin-bottom: 22px; }
 .case-list li {
     position: relative;
     padding-left: 22px;
