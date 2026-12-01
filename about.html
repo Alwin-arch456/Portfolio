@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Alwin</title>
+    <meta name="description" content="About Alwin Woon, IT student and full-stack developer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // apply the saved theme before the page paints (prevents a dark→light flash)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+</head>
+<body class="subpage">
+
+    <!-- Background layers: column grid + interactive dot field -->
+    <div class="bg-cols" aria-hidden="true"></div>
+    <canvas class="bg-dots" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" aria-label="Home">
+                <img src="logo-white.png" alt="AW logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links mono" id="nav-links">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <div class="nav-item">
+                        <a href="index.html#work" class="nav-link">Work<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="projects.html"><span>01.1</span>All projects</a>
+                            <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener"><span>01.2</span>GitHub repos</a>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <a href="index.html#profile" class="nav-link active">Profile<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="about.html" class="is-current" aria-current="page"><span>02.1</span>About me</a>
+                            <a href="certificates.html"><span>02.2</span>Certifications</a>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+                    <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Light</span>
+                </button>
+                <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nb-label">Menu</span><span class="nb-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link mono reveal" href="index.html#profile">← Back to home</a>
+                <div class="page-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>02.1</b> / Profile</p>
+                        <h1 class="display page-title mask"><span>About me</span></h1>
+                    </div>
+                    <p class="mono reveal">IT student<br>Republic Polytechnic</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="trigger">
+                        <div class="photo clip">
+                            <img src="Me.jpg" alt="Alwin with three macaws">
+                        </div>
+                    </div>
+
+                    <!-- EDIT ME: everything below is a first draft. Rewrite it in your own words. -->
+                    <div class="bio">
+                        <p class="lead reveal">Hi, I'm Alwin. I build web apps <span class="accent">from the template to the database.</span></p>
+                        <p class="reveal" style="--d:100ms">I'm an IT student at <strong>Republic Polytechnic</strong>, specialising in <strong>Full Stack Development</strong>. I like seeing an idea go all the way from a sketch to a working page that real people can use.</p>
+                        <p class="reveal" style="--d:180ms">Most of my work uses <strong>HTML, CSS and JavaScript</strong> with <strong>EJS templating</strong> on the front, and <strong>MySQL</strong> or <strong>MongoDB</strong> for the data behind it. Given the choice, I'd rather be <strong>writing the code</strong> than designing the look, and I work best as part of a <strong>team</strong>.</p>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> Quick facts</p>
+                            <dl class="about-list">
+                                <dt class="mono reveal">Studying</dt>
+                                <dd class="reveal">Diploma in Information Technology, <strong>Republic Polytechnic</strong></dd>
+                                <dt class="mono reveal">Focus</dt>
+                                <dd class="reveal"><strong>Full Stack Development</strong>: front end, back end and databases</dd>
+                                <dt class="mono reveal">Based in</dt>
+                                <dd class="reveal">Singapore</dd>
+                                <dt class="mono reveal">Right now</dt>
+                                <dd class="reveal">Building this portfolio and the projects in it, one deployed app at a time.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> How I work</p>
+                            <dl class="about-list">
+                                <dt class="mono reveal">Plan</dt>
+                                <dd class="reveal"><strong>Clean layouts</strong> that read at a glance.</dd>
+                                <dt class="mono reveal">Build</dt>
+                                <dd class="reveal"><strong>Structured data</strong> that can grow with the app.</dd>
+                                <dt class="mono reveal">Finish</dt>
+                                <dd class="reveal"><strong>Clean code</strong> and visual polish.</dd>
+                                <dt class="mono reveal">Learn</dt>
+                                <dd class="reveal">By building: pick a small idea, get it working end to end, then clean it up.</dd>
+                                <dt class="mono reveal">Teamwork</dt>
+                                <dd class="reveal">I'm <strong>good in a team</strong>: I communicate, share the work and help get it over the line together.</dd>
+                                <dt class="mono reveal">Code first</dt>
+                                <dd class="reveal">I enjoy <strong>coding more than designing</strong>. Logic, data and making things work is where I'm happiest.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> Tools I use</p>
+                            <dl class="about-list">
+                                <dt class="mono reveal">IDEs</dt>
+                                <dd class="reveal"><strong>VS Code</strong> · <strong>PyCharm</strong> · <strong>WebStorm</strong></dd>
+                                <dt class="mono reveal">AI models</dt>
+                                <dd class="reveal"><strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>DeepSeek</strong></dd>
+                                <dt class="mono reveal">How I use AI</dt>
+                                <dd class="reveal">I use <strong>prompting techniques</strong> to keep answers accurate: I give clear context and the exact goal, break big problems into smaller steps, and ask the AI to explain its reasoning. Then I <strong>check the output</strong>, or compare models, before I use it.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> Off screen</p>
+                            <dl class="about-list">
+                                <dt class="mono reveal">Games</dt>
+                                <dd class="reveal">Team-based games like <strong>CS:GO</strong>, where winning comes down to communication and playing your role.</dd>
+                                <dt class="mono reveal">Hobbies</dt>
+                                <dd class="reveal"><strong>Badminton , Reading , Gaming , Baking</strong></dd>
+                                <dt class="mono reveal">Downtime</dt>
+                                <dd class="reveal">Hanging out with friends and having a good time.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="btns reveal">
+                            <a href="index.html#contact" class="btn btn-primary">Say hello →</a>
+                            <a href="certificates.html" class="btn">My certifications</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="page-next reveal" href="projects.html">
+                    <span class="mono">Next page</span>
+                    <span class="display">All work →</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="Home"><img src="logo-white.png" alt="AW logo"></a>
+                    <p>IT student at Republic Polytechnic, building full-stack web apps from the template to the database.</p>
+                </div>
+                <nav class="footer-col" aria-label="Sitemap">
+                    <p class="mono">Sitemap</p>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="projects.html" class="sub">All projects</a>
+                    <a href="index.html#profile">Profile</a>
+                    <a href="about.html" class="sub">About me</a>
+                    <a href="certificates.html" class="sub">Certifications</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <div class="footer-col">
+                    <p class="mono">Elsewhere</p>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="footer-col">
+                    <p class="mono">Local time</p>
+                    <p class="footer-clock"><span class="clock">--:--:--</span><small>SGT</small></p>
+                    <p class="mono">Singapore · GMT+8</p>
+                </div>
+            </div>
+            <p class="display footer-mark" aria-hidden="true">Alwin Woon<span class="accent">.</span></p>
+            <div class="footer-bar mono">
+                <span>© 2026 Alwin Woon</span>
+                <span>Hand-coded in HTML, CSS &amp; JS</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

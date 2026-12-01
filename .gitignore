@@ -1,0 +1,11 @@
+# Kept on this PC only, not published:
+# - docs/ : module briefing (OFFICIAL (CLOSED)) and the design document
+# - CLAUDE.md : assistant working notes
+docs/
+CLAUDE.md
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

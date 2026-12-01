@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All work | Alwin</title>
+    <meta name="description" content="All projects by Alwin Woon — web apps, databases and Python.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // apply the saved theme before the page paints (prevents a dark→light flash)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+</head>
+<body class="subpage">
+
+    <!-- Background layers: column grid + interactive dot field -->
+    <div class="bg-cols" aria-hidden="true"></div>
+    <canvas class="bg-dots" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" aria-label="Home">
+                <img src="logo-white.png" alt="AW logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links mono" id="nav-links">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <div class="nav-item">
+                        <a href="index.html#work" class="nav-link active">Work<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="projects.html" class="is-current" aria-current="page"><span>01.1</span>All projects</a>
+                            <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener"><span>01.2</span>GitHub repos</a>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <a href="index.html#profile" class="nav-link">Profile<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="about.html"><span>02.1</span>About me</a>
+                            <a href="certificates.html"><span>02.2</span>Certifications</a>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+                    <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Light</span>
+                </button>
+                <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nb-label">Menu</span><span class="nb-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link mono reveal" href="index.html#work">← Back to home</a>
+                <div class="page-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>01.1</b> / Work</p>
+                        <h1 class="display page-title mask"><span>All work</span></h1>
+                    </div>
+                    <p class="mono reveal">Project index<br><span class="accent" data-count="3">00</span> / 05 deployed</p>
+                </div>
+
+                <div class="filters mono reveal">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="web">Web apps</button>
+                    <button class="filter" data-filter="database">Database</button>
+                    <button class="filter" data-filter="python">Python</button>
+                </div>
+
+                <!-- To add a project: copy one <article class="proj-row ..."> block,
+                     set data-category to web / database / python, and update the text + links. -->
+                <div class="proj-list">
+                    <article class="proj-row reveal" data-category="web" style="--d:0ms">
+                        <!-- Swap the placeholder for a screenshot: <img src="images/project-01.png" alt="..."> -->
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="proj-body">
+                            <div class="proj-top mono"><span>01</span><span>Web app</span></div>
+                            <h2 class="proj-title">Full-stack EJS app</h2>
+                            <p>Placeholder — describe what the brief asked for, what you built, and what you learned. Keep it to two or three sentences.</p>
+                            <dl class="proj-meta mono">
+                                <div><dt>Stack</dt><dd>EJS · MySQL</dd></div>
+                                <div><dt>Year</dt><dd>2026</dd></div>
+                                <div><dt>Status</dt><dd class="accent">Live</dd></div>
+                            </dl>
+                            <div class="card-links mono"><a href="#" target="_blank" rel="noopener">Live ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+                        </div>
+                    </article>
+                    <article class="proj-row reveal" data-category="database" style="--d:80ms">
+                        <!-- Swap the placeholder for a screenshot: <img src="images/project-02.png" alt="..."> -->
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="proj-body">
+                            <div class="proj-top mono"><span>02</span><span>Database</span></div>
+                            <h2 class="proj-title">MongoDB CRUD system</h2>
+                            <p>Placeholder for a data-driven project: what data it manages and how users interact with it.</p>
+                            <dl class="proj-meta mono">
+                                <div><dt>Stack</dt><dd>MongoDB</dd></div>
+                                <div><dt>Year</dt><dd>2026</dd></div>
+                                <div><dt>Status</dt><dd class="accent">Live</dd></div>
+                            </dl>
+                            <div class="card-links mono"><a href="#" target="_blank" rel="noopener">Live ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+                        </div>
+                    </article>
+                    <article class="proj-row reveal" data-category="python" style="--d:160ms">
+                        <!-- Swap the placeholder for a screenshot: <img src="images/project-03.png" alt="..."> -->
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="proj-body">
+                            <div class="proj-top mono"><span>03</span><span>Python</span></div>
+                            <h2 class="proj-title">Python coursework</h2>
+                            <p>Placeholder for a script or tool you built in Python.</p>
+                            <dl class="proj-meta mono">
+                                <div><dt>Stack</dt><dd>Python</dd></div>
+                                <div><dt>Year</dt><dd>2026</dd></div>
+                                <div><dt>Status</dt><dd class="accent">Repo</dd></div>
+                            </dl>
+                            <div class="card-links mono"><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+                        </div>
+                    </article>
+                    <article class="proj-row is-slot reveal" data-category="slot">
+                        <div class="proj-top mono"><span>04</span><span>Slot reserved</span></div>
+                        <h2 class="proj-title">Coming soon</h2>
+                        <p class="mono">Next project goes here — copy a project block above and fill it in.</p>
+                    </article>
+                    <article class="proj-row is-slot reveal" data-category="slot">
+                        <div class="proj-top mono"><span>05</span><span>Slot reserved</span></div>
+                        <h2 class="proj-title">Coming soon</h2>
+                        <p class="mono">Next project goes here — copy a project block above and fill it in.</p>
+                    </article>
+                </div>
+
+                <a class="page-next reveal" href="certificates.html">
+                    <span class="mono">Next page</span>
+                    <span class="display">Certifications →</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="Home"><img src="logo-white.png" alt="AW logo"></a>
+                    <p>IT student at Republic Polytechnic, building full-stack web apps from the template to the database.</p>
+                </div>
+                <nav class="footer-col" aria-label="Sitemap">
+                    <p class="mono">Sitemap</p>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="projects.html" class="sub">All projects</a>
+                    <a href="index.html#profile">Profile</a>
+                    <a href="about.html" class="sub">About me</a>
+                    <a href="certificates.html" class="sub">Certifications</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <div class="footer-col">
+                    <p class="mono">Elsewhere</p>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="footer-col">
+                    <p class="mono">Local time</p>
+                    <p class="footer-clock"><span class="clock">--:--:--</span><small>SGT</small></p>
+                    <p class="mono">Singapore · GMT+8</p>
+                </div>
+            </div>
+            <p class="display footer-mark" aria-hidden="true">Alwin Woon<span class="accent">.</span></p>
+            <div class="footer-bar mono">
+                <span>© 2026 Alwin Woon</span>
+                <span>Hand-coded in HTML, CSS &amp; JS</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

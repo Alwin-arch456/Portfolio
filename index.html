@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alwin | Portfolio</title>
+    <meta name="description" content="Alwin Woon — full-stack web developer based in Singapore.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // apply the saved theme before the page paints (prevents a dark→light flash)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <!-- Background layers: column grid + interactive dot field -->
+    <div class="bg-cols" aria-hidden="true"></div>
+    <canvas class="bg-dots" aria-hidden="true"></canvas>
+
+    <!-- Thin green bar at the top that fills as you scroll -->
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="logo" aria-label="Home">
+                <img src="logo-white.png" alt="AW logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links mono" id="nav-links">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <div class="nav-item">
+                        <a href="#work" class="nav-link">Work<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="projects.html"><span>01.1</span>All projects</a>
+                            <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener"><span>01.2</span>GitHub repos</a>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#profile" class="nav-link">Profile<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="about.html"><span>02.1</span>About me</a>
+                            <a href="certificates.html"><span>02.2</span>Certifications</a>
+                        </div>
+                    </div>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+                    <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Light</span>
+                </button>
+                <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nb-label">Menu</span><span class="nb-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ========== HERO ========== -->
+        <section class="hero" id="home">
+            <div class="container hero-inner">
+                <h1 class="display hero-title" aria-label="Alwin">
+                    <!-- letters are split by the script for the intro animation -->
+                    <span class="hero-word">Alwin</span><span class="accent hero-dot">.</span>
+                </h1>
+
+                <div class="hero-band">
+                    <div class="hero-mid">
+                        <!-- Typewriter: cycles through the words in data-type (separated by |) -->
+                        <p class="hero-type">I build <span class="type-target accent" data-type="web apps|front-ends|databases|clean interfaces"></span><span class="caret" aria-hidden="true"></span></p>
+
+                        <div class="hero-stats">
+                            <div><strong data-count="3">00</strong><span class="mono">Projects</span></div>
+                            <div><strong data-count="3">00</strong><span class="mono">Certifications</span></div>
+                            <div><strong data-count="2">00</strong><span class="mono">Languages</span></div>
+                            <div><strong data-count="6">00</strong><span class="mono">Tools in stack</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-row">
+                    <p class="mono">IT student · Republic Polytechnic<br>Full-stack developer · Singapore · <span class="clock">--:--:--</span> SGT</p>
+                    <p class="hero-text">I'm an IT student building responsive front-ends backed by solid databases.</p>
+                    <div class="btns">
+                        <a href="#work" class="btn btn-primary">View work →</a>
+                        <a href="#contact" class="btn">Contact</a>
+                    </div>
+                </div>
+
+                <div class="scroll-cue mono" aria-hidden="true">Scroll <span>↓</span></div>
+            </div>
+        </section>
+
+
+        <!-- ========== STATEMENT (pinned while you scroll) ========== -->
+        <section class="statement" id="statement" aria-label="How I work">
+            <div class="statement-pin">
+                <div class="container statement-grid">
+                    <div>
+                        <p class="mono statement-label">How I work</p>
+                        <!-- Key words: <em data-g="ux|db|fe">. Each group lights up with the matching card (UX → DB → FE),
+                             so keep them in that order in the sentence. -->
+                        <p class="statement-text" data-words>
+                            Good pages feel better when design and data move together. I plan <em data-g="ux">clean layouts</em> that read at a glance, build on <em data-g="db">structured data</em> that scales, and finish with <em data-g="fe">clean code</em> and <em data-g="fe">visual polish</em>.
+                        </p>
+                        <div class="statement-bar"><i></i></div>
+                    </div>
+
+                    <!-- Glass card: switches UX → DB → FE as you scroll, tilts on hover -->
+                    <div class="glass-card" aria-hidden="true">
+                        <div class="gc-top mono">
+                            <span class="gc-index">01 / 03</span>
+                            <span class="gc-live"><i></i>Focus</span>
+                        </div>
+
+                        <div class="gc-orb">
+                            <svg class="gc-rings" viewBox="0 0 200 200">
+                                <circle class="ring-dash" cx="100" cy="100" r="96"/>
+                                <circle class="ring-arc" cx="100" cy="100" r="86"/>
+                            </svg>
+                            <span class="gc-mark is-active">UX</span>
+                            <span class="gc-mark">DB</span>
+                            <span class="gc-mark">FE</span>
+                        </div>
+
+                        <div class="gc-bottom">
+                            <div class="gc-captions">
+                                <p class="gc-caption is-active">Layout × Rhythm</p>
+                                <p class="gc-caption">Structure × Scale</p>
+                                <p class="gc-caption">Code × Polish</p>
+                            </div>
+                            <div class="gc-ticks"><i class="is-active"></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STACK MARQUEE (moves with scroll) ========== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-row" data-speed="-0.35">
+                <span>HTML</span><b>/</b><span>CSS</span><b>/</b><span>JavaScript</span><b>/</b><span>EJS</span><b>/</b><span>MySQL</span><b>/</b><span>MongoDB</span><b>/</b><span>HTML</span><b>/</b><span>CSS</span><b>/</b><span>JavaScript</span><b>/</b>
+            </div>
+            <div class="marquee-row outline" data-speed="0.35">
+                <span>MongoDB</span><b>/</b><span>MySQL</span><b>/</b><span>EJS</span><b>/</b><span>JavaScript</span><b>/</b><span>CSS</span><b>/</b><span>HTML</span><b>/</b><span>MongoDB</span><b>/</b><span>MySQL</span><b>/</b><span>EJS</span><b>/</b>
+            </div>
+        </div>
+
+        <!-- ========== WORK ========== -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>01</b> / 03</p>
+                        <h2 class="display mask"><span>Work</span></h2>
+                    </div>
+                    <p class="mono reveal"><span class="accent" data-count="3">00</span> / 05 projects</p>
+                </div>
+
+                <div class="filters mono reveal">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="web">Web apps</button>
+                    <button class="filter" data-filter="database">Database</button>
+                    <button class="filter" data-filter="python">Python</button>
+                </div>
+
+                <div class="work-grid">
+                    <!-- To add a project: copy one <article>, change data-category,
+                         swap the thumbnail div for <img src="your-screenshot.png" alt="...">,
+                         and update the text + links. -->
+
+                    <article class="card reveal" data-category="web" style="--d:0ms">
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="card-meta mono"><span>01 — Web app</span><span>2026</span></div>
+                        <h3>Full-stack EJS app</h3>
+                        <p>Placeholder — what the brief asked for and what you built.</p>
+                        <div class="card-links mono">
+                            <a href="#" target="_blank" rel="noopener">Live ↗</a>
+                            <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" data-category="database" style="--d:120ms">
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="card-meta mono"><span>02 — Database</span><span>2026</span></div>
+                        <h3>MongoDB CRUD system</h3>
+                        <p>Placeholder for a data-driven project.</p>
+                        <div class="card-links mono">
+                            <a href="#" target="_blank" rel="noopener">Live ↗</a>
+                            <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" data-category="python" style="--d:240ms">
+                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
+                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                        </a>
+                        <div class="card-meta mono"><span>03 — Python</span><span>2026</span></div>
+                        <h3>Python coursework</h3>
+                        <p>Placeholder for a script or tool.</p>
+                        <div class="card-links mono">
+                            <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="work-foot mono reveal">
+                    <span>04 — 05 &nbsp;Coming soon</span>
+                    <div class="work-foot-links">
+                        <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">All repos on GitHub ↗</a>
+                        <a href="projects.html" class="btn btn-primary">View all projects →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PROFILE ========== -->
+        <section class="section" id="profile">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>02</b> / 03</p>
+                        <h2 class="display mask"><span>Profile</span></h2>
+                    </div>
+                    <p class="mono reveal">About / Stack / Certifications</p>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="trigger">
+                        <div class="photo clip">
+                            <img src="Me.jpg" alt="Alwin with three macaws" data-parallax="0.12">
+                        </div>
+                    </div>
+
+                    <div class="bio">
+                        <p class="lead reveal">Developer building full-stack web apps — <span class="accent">from the template to the database.</span></p>
+                        <p class="reveal" style="--d:100ms">My toolkit is anchored by <strong>HTML, CSS and JavaScript</strong> with <strong>EJS templating</strong>. On the back end I structure and manage data with both relational (<strong>MySQL</strong>) and NoSQL (<strong>MongoDB</strong>) databases.</p>
+                        <p class="reveal" style="--d:180ms">Away from the IDE I like to hang out with my friends to have a good time or play sports such as <strong>badminton</strong> ensuring a fun time.</p>
+
+                        <a href="about.html" class="btn btn-primary know-more reveal" style="--d:220ms">Know me more →</a>
+
+                        <dl class="info">
+                            <dt class="mono reveal">Stack</dt>
+                            <dd class="reveal">HTML · CSS · JavaScript · EJS · MySQL · MongoDB</dd>
+
+                            <dt class="mono reveal" style="--d:80ms">Certifications</dt>
+                            <dd class="reveal" style="--d:80ms"><a href="#" target="_blank" rel="noopener">Basic CSS</a><span>HackerRank</span></dd>
+                            <dt></dt>
+                            <dd class="reveal" style="--d:160ms"><a href="#" target="_blank" rel="noopener">Basic JavaScript</a><span>HackerRank</span></dd>
+                            <dt></dt>
+                            <dd class="reveal" style="--d:240ms"><a href="#" target="_blank" rel="noopener">Python Programming</a><span>Coursework</span></dd>
+                        </dl>
+                        <a href="certificates.html" class="btn view-more reveal">View all certifications →</a>
+                    </div>
+                </div>
+
+                <!-- Programming languages -->
+                <div class="langs">
+                    <div class="langs-head reveal">
+                        <p class="mono"><span class="accent">■</span>&nbsp; Programming languages</p>
+                        <p class="mono">02 familiar</p>
+                    </div>
+
+                    <div class="lang-grid">
+                        <article class="lang-card reveal">
+                            <div class="lang-top mono"><span>Lang 01</span><span class="lang-ext">.js</span></div>
+                            <h3 class="lang-name">JavaScript</h3>
+<pre class="lang-code"><code><span class="line"><span class="c-k">const</span> dev = { name: <span class="c-s">'Alwin'</span> };</span>
+<span class="line"><span class="c-k">const</span> stack = [<span class="c-s">'EJS'</span>, <span class="c-s">'MySQL'</span>, <span class="c-s">'MongoDB'</span>];</span>
+<span class="line">dev.build(<span class="c-s">'web app'</span>, stack);<span class="code-caret"></span></span></code></pre>
+                            <div class="lang-foot">
+                                <span class="mono">Used for</span>
+                                <div class="chips"><span>Interactive front-ends</span><span>EJS templating</span><span>DOM &amp; events</span></div>
+                            </div>
+                            <p class="lang-cert mono"><span class="accent">✓</span> HackerRank — Basic JavaScript</p>
+                        </article>
+
+                        <article class="lang-card reveal" style="--d:120ms">
+                            <div class="lang-top mono"><span>Lang 02</span><span class="lang-ext">.py</span></div>
+                            <h3 class="lang-name">Python</h3>
+<pre class="lang-code"><code><span class="line"><span class="c-k">def</span> greet(name):</span>
+<span class="line">    <span class="c-k">return</span> <span class="c-s">f"hello, {name}"</span></span>
+<span class="line">print(greet(<span class="c-s">"world"</span>))<span class="code-caret"></span></span></code></pre>
+                            <div class="lang-foot">
+                                <span class="mono">Used for</span>
+                                <div class="chips"><span>Coursework</span><span>Scripting</span><span>Problem solving</span></div>
+                            </div>
+                            <p class="lang-cert mono"><span class="accent">✓</span> Coursework — Python Programming</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <p class="section-num mono reveal contact-num"><b>03</b> / 03 &nbsp;Contact</p>
+                <h2 class="display contact-title">
+                    <span class="slide" data-slide="-1">Say</span>
+                    <span class="slide" data-slide="1">hello<span class="accent">.</span></span>
+                </h2>
+                <p class="contact-intro reveal">Send a message if you'd like to connect, ask something, or talk about a possible collaboration.</p>
+
+                <div class="contact-grid">
+                    <!-- Main card: email -->
+                    <div class="contact-card contact-main reveal">
+                        <div class="cc-top mono">
+                            <span>01 — Email</span>
+                            <span class="cc-tag">Preferred</span>
+                        </div>
+                        <a class="cc-value" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">alwinwoon2000@gmail.com</a>
+                        <div class="cc-actions">
+                            <!-- Opens Gmail's compose window in a new tab -->
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" class="btn btn-primary" target="_blank" rel="noopener">Open in Gmail ↗</a>
+                            <button type="button" class="btn copy-btn" data-copy="alwinwoon2000@gmail.com">Copy address</button>
+                        </div>
+                        <p class="mono mail-alt">Prefer your own mail app? <a href="mailto:alwinwoon2000@gmail.com">Use default email →</a></p>
+                    </div>
+
+                    <a class="contact-card reveal" style="--d:100ms" href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">
+                        <div class="cc-top mono">
+                            <span>02 — LinkedIn</span>
+                            <span class="cc-arrow">↗</span>
+                        </div>
+                        <span class="cc-value">in/alwin-woon</span>
+                        <span class="mono">Connect professionally</span>
+                    </a>
+
+                    <a class="contact-card reveal" style="--d:200ms" href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">
+                        <div class="cc-top mono">
+                            <span>03 — GitHub</span>
+                            <span class="cc-arrow">↗</span>
+                        </div>
+                        <span class="cc-value">Alwin-arch456</span>
+                        <span class="mono">Browse my code</span>
+                    </a>
+                </div>
+
+                <!-- Message form: sent to my Gmail by FormSubmit (formsubmit.co, free, no account).
+                     The very first message triggers an activation email from FormSubmit: click its link once. -->
+                <form class="contact-form reveal" action="https://formsubmit.co/alwinwoon2000@gmail.com" method="POST" novalidate>
+                    <div class="cf-side">
+                        <div class="cc-top mono"><span>04 — Message</span></div>
+                        <h3 class="display cf-title">Leave a <br>message<span class="accent">.</span></h3>
+                        <p class="cf-note">Goes straight to my inbox. I'll reply to the email address you give.</p>
+                        <p class="cf-status mono" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="cf-fields">
+                        <div class="cf-row">
+                            <label class="cf-field">
+                                <span class="mono">04.1 &nbsp;Name</span>
+                                <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
+                                <span class="cf-error mono">Please enter your name</span>
+                            </label>
+                            <label class="cf-field">
+                                <span class="mono">04.2 &nbsp;Email</span>
+                                <input type="email" name="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
+                                <span class="cf-error mono">Please enter a valid email</span>
+                            </label>
+                        </div>
+
+                        <fieldset class="cf-field cf-topics">
+                            <legend class="mono">04.3 &nbsp;Topic</legend>
+                            <div class="cf-chips">
+                                <label class="cf-chip"><input type="radio" name="topic" value="Collaboration" checked><span>Collaboration</span></label>
+                                <label class="cf-chip"><input type="radio" name="topic" value="Opportunity"><span>Opportunity</span></label>
+                                <label class="cf-chip"><input type="radio" name="topic" value="Feedback"><span>Feedback</span></label>
+                                <label class="cf-chip"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+                            </div>
+                        </fieldset>
+
+                        <label class="cf-field">
+                            <span class="mono">04.4 &nbsp;Message</span>
+                            <textarea name="message" rows="5" maxlength="2000" placeholder="What would you like to talk about?" required></textarea>
+                            <span class="cf-error mono">Please write a message</span>
+                        </label>
+
+                        <!-- spam trap: real visitors never see or fill this -->
+                        <input type="text" name="_honey" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="hidden" name="_template" value="table">
+
+                        <div class="cf-foot">
+                            <button type="submit" class="btn btn-primary cf-submit">Send message →</button>
+                            <span class="mono cf-count">0 / 2000</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="Home"><img src="logo-white.png" alt="AW logo"></a>
+                    <p>IT student at Republic Polytechnic, building full-stack web apps from the template to the database.</p>
+                </div>
+                <nav class="footer-col" aria-label="Sitemap">
+                    <p class="mono">Sitemap</p>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="projects.html" class="sub">All projects</a>
+                    <a href="index.html#profile">Profile</a>
+                    <a href="about.html" class="sub">About me</a>
+                    <a href="certificates.html" class="sub">Certifications</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <div class="footer-col">
+                    <p class="mono">Elsewhere</p>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="footer-col">
+                    <p class="mono">Local time</p>
+                    <p class="footer-clock"><span class="clock">--:--:--</span><small>SGT</small></p>
+                    <p class="mono">Singapore · GMT+8</p>
+                </div>
+            </div>
+            <p class="display footer-mark" aria-hidden="true">Alwin Woon<span class="accent">.</span></p>
+            <div class="footer-bar mono">
+                <span>© 2026 Alwin Woon</span>
+                <span>Hand-coded in HTML, CSS &amp; JS</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
