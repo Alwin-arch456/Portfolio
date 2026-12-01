@@ -350,6 +350,7 @@
         const cat = btn.dataset.filter;
         const count = [...items].filter(i => i.dataset.category !== 'slot' && (cat === 'all' || i.dataset.category === cat)).length;
         btn.insertAdjacentHTML('beforeend', ` <sup>${String(count).padStart(2, '0')}</sup>`);
+        if (cat !== 'all' && count === 0) btn.hidden = true;   // hide categories that have no projects yet
 
         btn.addEventListener('click', () => {
             filters.forEach(b => b.classList.remove('active'));

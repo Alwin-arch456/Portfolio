@@ -768,6 +768,9 @@ body.nav-locked { overflow: hidden; }
     transition: transform 0.5s ease;
 }
 .card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb img { object-position: left top; }
+.card h3 a, .proj-title a { transition: color 0.2s; }
+.card h3 a:hover, .proj-title a:hover { color: var(--accent); }
 
 /* Placeholder mock screen (delete once you have screenshots) */
 .thumb-placeholder {
@@ -1072,6 +1075,65 @@ body.nav-locked { overflow: hidden; }
 }
 .about-list dd strong { color: var(--fg); font-weight: 600; }
 
+/* ---------- Project case-study pages (project-*.html) ---------- */
+.case-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+.case-intro .lead { margin-bottom: 0; max-width: 26ch; }
+.case-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.case-cta-end { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 96px; }
+
+.case-shot { margin-bottom: 110px; }
+.case-shot .clip { display: block; }
+.case-shot img,
+.case-gallery img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-2);
+    transition: transform 0.6s ease;
+}
+.case-shot a:hover img { transform: scale(1.01); }
+
+.case-grid > .case-facts { position: sticky; top: calc(var(--nav-h) + 24px); align-self: start; }
+.about-block > p:not(.mono) {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--fg-2);
+    max-width: 62ch;
+    margin-bottom: 18px;
+}
+.case-terms { margin-top: 28px; grid-template-columns: 190px 1fr; }
+.case-terms dt { color: var(--fg); }
+
+.case-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 62ch; }
+.case-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-2);
+}
+.case-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.6em;
+    width: 6px; height: 6px;
+    background: var(--accent);
+}
+.case-list strong { color: var(--fg); font-weight: 600; }
+
+.case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+.case-gallery figcaption { margin-top: 14px; }
+
 /* shared card look: thin border, faint fill, green corner on hover */
 .proj-row,
 .cert-card {
@@ -1271,7 +1333,7 @@ body.nav-locked { overflow: hidden; }
 .lb-close:hover { border-color: var(--accent); }
 
 /* ---------- Contact ---------- */
-.contact { padding-top: 160px; }
+.contact { padding-top: 160px; overflow-x: clip; }   /* "Say" / "hello." slide in from the sides; never cause sideways scrolling */
 
 .contact-title {
     font-size: clamp(80px, 14vw, 200px);
@@ -1689,6 +1751,13 @@ a.contact-card:hover .cc-arrow {
     .info dt { padding-bottom: 0; border-top: 0; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
     .about-grid > .trigger { position: static; }
+    .case-intro { grid-template-columns: 1fr; gap: 28px; }
+    .case-shot { margin-bottom: 64px; }
+    .case-grid > .case-facts { position: static; }
+    .case-terms { grid-template-columns: 1fr; }
+    .case-gallery { grid-template-columns: 1fr; }
+    .case-cta-end { margin-top: 64px; }
+    .case-cta-end .btn { flex: 1; text-align: center; }
     .about-list { grid-template-columns: 1fr; }
     .about-list dt { padding-bottom: 0; }
     .about-list dd { border-top: 0; padding-top: 6px; }

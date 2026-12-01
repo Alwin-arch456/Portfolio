@@ -70,6 +70,7 @@
 
                 <div class="filters mono reveal">
                     <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="desktop">Desktop apps</button>
                     <button class="filter" data-filter="web">Web apps</button>
                     <button class="filter" data-filter="database">Database</button>
                     <button class="filter" data-filter="python">Python</button>
@@ -78,21 +79,20 @@
                 <!-- To add a project: copy one <article class="proj-row ..."> block,
                      set data-category to web / database / python, and update the text + links. -->
                 <div class="proj-list">
-                    <article class="proj-row reveal" data-category="web" style="--d:0ms">
-                        <!-- Swap the placeholder for a screenshot: <img src="images/project-01.png" alt="..."> -->
-                        <a href="#" class="card-thumb clip" target="_blank" rel="noopener">
-                            <div class="thumb-placeholder"><i></i><i></i><i></i><i></i></div>
+                    <article class="proj-row reveal" data-category="desktop" style="--d:0ms">
+                        <a href="project-ezgit.html" class="card-thumb clip">
+                            <img src="images/projects/ezgit-overview.jpg" alt="EZGit desktop app overview screen" loading="lazy">
                         </a>
                         <div class="proj-body">
-                            <div class="proj-top mono"><span>01</span><span>Web app</span></div>
-                            <h2 class="proj-title">Full-stack EJS app</h2>
-                            <p>Placeholder — describe what the brief asked for, what you built, and what you learned. Keep it to two or three sentences.</p>
+                            <div class="proj-top mono"><span>01</span><span>Desktop app</span></div>
+                            <h2 class="proj-title"><a href="project-ezgit.html">EZGit</a></h2>
+                            <p>A beginner-friendly Git desktop app, built with a teammate. It runs real Git but gives every action a plain-English name (Save Point, Experiment Version, Upload Changes) and shows the GitHub term underneath.</p>
                             <dl class="proj-meta mono">
-                                <div><dt>Stack</dt><dd>EJS · MySQL</dd></div>
-                                <div><dt>Year</dt><dd>2026</dd></div>
-                                <div><dt>Status</dt><dd class="accent">Live</dd></div>
+                                <div><dt>Stack</dt><dd>Electron · Vite · JS</dd></div>
+                                <div><dt>Team</dt><dd>2 people</dd></div>
+                                <div><dt>Status</dt><dd class="accent">On GitHub</dd></div>
                             </dl>
-                            <div class="card-links mono"><a href="#" target="_blank" rel="noopener">Live ↗</a><a href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+                            <div class="card-links mono"><a href="project-ezgit.html">View project →</a><a href="https://github.com/Z1STEA/EZgit" target="_blank" rel="noopener">GitHub ↗</a></div>
                         </div>
                     </article>
                     <article class="proj-row reveal" data-category="database" style="--d:80ms">

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZGit | Alwin</title>
+    <meta name="description" content="EZGit — a beginner-friendly Git desktop app built with Electron by Alwin Woon and Teo Wei Han.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // apply the saved theme before the page paints (prevents a dark→light flash)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+</head>
+<body class="subpage">
+
+    <!-- Background layers: column grid + interactive dot field -->
+    <div class="bg-cols" aria-hidden="true"></div>
+    <canvas class="bg-dots" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" aria-label="Home">
+                <img src="logo-white.png" alt="AW logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links mono" id="nav-links">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <div class="nav-item">
+                        <a href="index.html#work" class="nav-link active">Work<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="projects.html"><span>01.1</span>All projects</a>
+                            <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener"><span>01.2</span>GitHub repos</a>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <a href="index.html#profile" class="nav-link">Profile<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="about.html"><span>02.1</span>About me</a>
+                            <a href="certificates.html"><span>02.2</span>Certifications</a>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+                    <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Light</span>
+                </button>
+                <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nb-label">Menu</span><span class="nb-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link mono reveal" href="projects.html">← All projects</a>
+                <div class="page-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>01</b> / Project</p>
+                        <h1 class="display page-title mask"><span>EZGit</span></h1>
+                    </div>
+                    <p class="mono reveal">Desktop app · 2026<br><span class="accent">Team of 2</span></p>
+                </div>
+
+                <!-- Intro + main call to action -->
+                <div class="case-intro">
+                    <p class="lead reveal">GitHub, made easier. A desktop app that lets beginners use Git <span class="accent">without learning the jargon first.</span></p>
+                    <div class="case-cta reveal" style="--d:120ms">
+                        <a href="https://github.com/Z1STEA/EZgit" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+                        <p class="mono">Source code · Windows desktop app</p>
+                    </div>
+                </div>
+
+                <!-- Main screenshot (opens the repo, where the app lives) -->
+                <div class="trigger case-shot">
+                    <a href="https://github.com/Z1STEA/EZgit" class="clip" target="_blank" rel="noopener" aria-label="EZGit on GitHub">
+                        <img src="images/projects/ezgit-overview.jpg" alt="EZGit Overview page: sidebar navigation and a welcoming workspace dashboard" width="2160" height="1350">
+                    </a>
+                </div>
+
+                <div class="about-grid case-grid">
+                    <!-- Quick facts (left column, stays in view) -->
+                    <div class="case-facts">
+                        <dl class="about-list">
+                            <dt class="mono reveal">Type</dt>
+                            <dd class="reveal">Windows desktop app</dd>
+                            <dt class="mono reveal">Team</dt>
+                            <dd class="reveal"><strong>Alwin Woon</strong> &amp; Teo Wei Han</dd>
+                            <dt class="mono reveal">Built with</dt>
+                            <dd class="reveal">Electron · Vite · HTML · CSS · JavaScript · Git</dd>
+                            <dt class="mono reveal">Year</dt>
+                            <dd class="reveal">2026</dd>
+                        </dl>
+                    </div>
+
+                    <div class="bio">
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> The problem</p>
+                            <p class="reveal">Git is the tool every developer uses to save and share code, but beginners get stuck on its words before they get to the useful part. <strong>Commit, branch, pull request, merge</strong>: none of them say what they actually do.</p>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> What we built</p>
+                            <p class="reveal">EZGit is a friendly desktop app, like a gentler GitHub Desktop. It runs <strong>real Git</strong> on your computer, but every action has a plain-English name. The original GitHub term is always shown underneath, so you learn it as you go.</p>
+                            <dl class="about-list case-terms">
+                                <dt class="mono reveal">Save Point</dt>
+                                <dd class="reveal">GitHub: <strong>Commit</strong>. A snapshot of your project.</dd>
+                                <dt class="mono reveal">Experiment Version</dt>
+                                <dd class="reveal">GitHub: <strong>Branch</strong>. Try an idea without touching the original.</dd>
+                                <dt class="mono reveal">Upload Changes</dt>
+                                <dd class="reveal">GitHub: <strong>Push</strong>. Send your Save Points to GitHub.</dd>
+                                <dt class="mono reveal">Load Changes</dt>
+                                <dd class="reveal">GitHub: <strong>Pull</strong>. Bring in your teammates' work.</dd>
+                                <dt class="mono reveal">Combine All</dt>
+                                <dd class="reveal">GitHub: <strong>Merge</strong>. Join two versions together.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> My part</p>
+                            <p class="reveal">Teo Wei Han started the app: its design, GitHub sign-in, opening a project folder and a first Save Point. I built the parts that move work between your computer and GitHub, and the version tools:</p>
+                            <ul class="case-list reveal">
+                                <li><strong>Upload Changes</strong> (push): sends your Save Points to GitHub using the app's own GitHub sign-in, with friendly messages when an upload is rejected</li>
+                                <li><strong>Load Changes</strong> (pull) and <strong>Check for Updates</strong> (fetch): bring in teammates' work, with an undo if loading goes wrong</li>
+                                <li><strong>Save Points</strong> (commit): rebuilt so you pick exactly which files go into each one</li>
+                                <li><strong>Experiment Versions</strong> (branches): create, switch and safely delete</li>
+                                <li>The <strong>Project Map</strong>, a drawing of how a project's versions branch off</li>
+                                <li>Live reload while developing, so the app updates without restarting</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> How it stays safe</p>
+                            <p class="reveal">Git commands only run in Electron's <strong>main process</strong>, with fixed arguments and never typed-in shell commands. The interface can only ask for a short list of approved actions, and the GitHub sign-in token is <strong>encrypted on the computer</strong> and never reaches the page.</p>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> What I learned</p>
+                            <p class="reveal">Desktop app development, working with Git from code, and handling the messy cases (conflicts, missing upstreams, rejected uploads) with friendly messages instead of errors. We also used Git ourselves to build it: both of us pushed to the same repo and loaded each other's work.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More screens -->
+                <div class="case-gallery">
+                    <figure class="trigger">
+                        <div class="clip"><img src="images/projects/ezgit-versions.jpg" alt="EZGit Versions page with the Project Map showing a main version and two experiment versions" loading="lazy" width="2160" height="1350"></div>
+                        <figcaption class="mono">Versions · the Project Map</figcaption>
+                    </figure>
+                    <figure class="trigger">
+                        <div class="clip" style="--d:120ms"><img src="images/projects/ezgit-learn.jpg" alt="EZGit Learn GitHub page with cards explaining Project Box, Save Point and Experiment Version" loading="lazy" width="2160" height="1350"></div>
+                        <figcaption class="mono">Learn GitHub · plain-English cards</figcaption>
+                    </figure>
+                </div>
+
+                <div class="case-cta case-cta-end reveal">
+                    <a href="https://github.com/Z1STEA/EZgit" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+                    <a href="projects.html" class="btn">All projects</a>
+                </div>
+
+                <a class="page-next reveal" href="projects.html">
+                    <span class="mono">Next page</span>
+                    <span class="display">All work →</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="Home"><img src="logo-white.png" alt="AW logo"></a>
+                    <p>IT student at Republic Polytechnic, building full-stack web apps from the template to the database.</p>
+                </div>
+                <nav class="footer-col" aria-label="Sitemap">
+                    <p class="mono">Sitemap</p>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="projects.html" class="sub">All projects</a>
+                    <a href="index.html#profile">Profile</a>
+                    <a href="about.html" class="sub">About me</a>
+                    <a href="certificates.html" class="sub">Certifications</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <div class="footer-col">
+                    <p class="mono">Elsewhere</p>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="footer-col">
+                    <p class="mono">Local time</p>
+                    <p class="footer-clock"><span class="clock">--:--:--</span><small>SGT</small></p>
+                    <p class="mono">Singapore · GMT+8</p>
+                </div>
+            </div>
+            <p class="display footer-mark" aria-hidden="true">Alwin Woon<span class="accent">.</span></p>
+            <div class="footer-bar mono">
+                <span>© 2026 Alwin Woon</span>
+                <span>Hand-coded in HTML, CSS &amp; JS</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
