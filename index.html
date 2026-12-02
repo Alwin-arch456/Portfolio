@@ -322,7 +322,7 @@
                             <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" class="btn btn-primary" target="_blank" rel="noopener">Open in Gmail ↗</a>
                             <button type="button" class="btn copy-btn" data-copy="alwinwoon2000@gmail.com">Copy address</button>
                         </div>
-                        <p class="mono mail-alt">Prefer your own mail app? <a href="mailto:alwinwoon2000@gmail.com">Use default email →</a></p>
+                        <p class="mono mail-alt">Not using Gmail? <a href="https://outlook.live.com/mail/0/deeplink/compose?to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Open in Outlook ↗</a> <span aria-hidden="true">·</span> <a href="mailto:alwinwoon2000@gmail.com">Use your mail app →</a></p>
                     </div>
 
                     <a class="contact-card reveal" style="--d:100ms" href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">
@@ -345,8 +345,9 @@
                 </div>
 
                 <!-- Message form: sent to my Gmail by FormSubmit (formsubmit.co, free, no account).
-                     The very first message triggers an activation email from FormSubmit: click its link once. -->
-                <form class="contact-form reveal" action="https://formsubmit.co/alwinwoon2000@gmail.com" method="POST" novalidate>
+                     The action uses FormSubmit's alias for my address (from their activation email),
+                     so the email address isn't written in the form for bots to scrape. -->
+                <form class="contact-form reveal" action="https://formsubmit.co/24729b82ac30efeaea762d64e81ff778" method="POST" novalidate>
                     <div class="cf-side">
                         <div class="cc-top mono"><span>04 — Message</span></div>
                         <h3 class="display cf-title">Leave a <br>message<span class="accent">.</span></h3>
@@ -375,6 +376,12 @@
                                 <label class="cf-chip"><input type="radio" name="topic" value="Opportunity"><span>Opportunity</span></label>
                                 <label class="cf-chip"><input type="radio" name="topic" value="Feedback"><span>Feedback</span></label>
                                 <label class="cf-chip"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+                                <label class="cf-chip"><input type="radio" name="topic" value="Other"><span>Other…</span></label>
+                            </div>
+                            <!-- shown only when "Other…" is picked: the visitor types their own topic -->
+                            <div class="cf-other" hidden>
+                                <input type="text" name="topicOther" maxlength="60" placeholder="Type your own topic" aria-label="Your own topic">
+                                <span class="cf-error mono">Please type a topic, or pick one above</span>
                             </div>
                         </fieldset>
 

@@ -281,8 +281,23 @@
         const submit = form.querySelector('.cf-submit');
         const message = form.querySelector('textarea[name="message"]');
         const count = form.querySelector('.cf-count');
-        const fields = form.querySelectorAll('input[required], textarea[required]');
+        const otherBox = form.querySelector('.cf-other');
+        const otherInput = form.querySelector('input[name="topicOther"]');
+        const requiredFields = () => [...form.querySelectorAll('input[required], textarea[required]')];
+        const fields = [...requiredFields(), otherInput].filter(Boolean);
         const submitLabel = submit.textContent;
+
+        // "Other…" topic: show a text box for the visitor's own topic, and require it only while it's showing
+        const showOther = on => {
+            if (!otherBox) return;
+            otherBox.hidden = !on;
+            otherInput.required = on;
+            if (!on) otherInput.closest('.cf-field').classList.remove('is-invalid');
+        };
+        form.querySelectorAll('input[name="topic"]').forEach(radio => radio.addEventListener('change', () => {
+            showOther(radio.value === 'Other');
+            if (radio.value === 'Other') otherInput.focus();
+        }));
         const mailFallback = 'mailto:alwinwoon2000@gmail.com';
 
         const setStatus = (state, html) => {
@@ -309,11 +324,13 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            const bad = [...fields].filter(el => !check(el));
+            const bad = requiredFields().filter(el => !check(el));
             if (bad.length) { bad[0].focus(); setStatus(null); return; }
 
             const data = Object.fromEntries(new FormData(form));
             if (data._honey) return;   // filled in by a bot
+            if (data.topic === 'Other') data.topic = (data.topicOther || '').trim();   // their own topic replaces "Other"
+            delete data.topicOther;
             data._subject = `Portfolio: ${data.topic} from ${data.name.trim()}`;
 
             submit.disabled = true;
@@ -328,6 +345,7 @@
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.statusText);
                 form.reset();
+                showOther(false);
                 updateCount();
                 setStatus('success', 'Thanks! Your message is on its way.');
             } catch (err) {
