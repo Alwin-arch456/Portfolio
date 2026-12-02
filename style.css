@@ -1136,6 +1136,7 @@ body.nav-locked { overflow: hidden; }
 }
 .case-gallery figcaption { margin-top: 14px; }
 .case-gallery-one { grid-template-columns: 1fr; }
+.case-note { margin-top: 18px; text-transform: none; letter-spacing: 0.02em; }
 .case-code { margin: 8px 0 18px; max-width: 100%; }
 .case-grid > * { min-width: 0; }   /* long code lines scroll inside the code box instead of widening the page */
 .c-c { color: var(--muted); }
