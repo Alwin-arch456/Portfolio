@@ -1135,6 +1135,10 @@ body.nav-locked { overflow: hidden; }
     margin-top: 40px;
 }
 .case-gallery figcaption { margin-top: 14px; }
+.case-gallery-one { grid-template-columns: 1fr; }
+.case-code { margin: 8px 0 18px; max-width: 100%; }
+.case-grid > * { min-width: 0; }   /* long code lines scroll inside the code box instead of widening the page */
+.c-c { color: var(--muted); }
 
 /* shared card look: thin border, faint fill, green corner on hover */
 .proj-row,

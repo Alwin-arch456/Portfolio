@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharePlate | Alwin</title>
+    <meta name="description" content="SharePlate — a food-donation platform deployed through a CI/CD pipeline. Alwin Woon was the Orchestration Manager (cloud server and Docker Compose).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // apply the saved theme before the page paints (prevents a dark→light flash)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+</head>
+<body class="subpage">
+
+    <!-- Background layers: column grid + interactive dot field -->
+    <div class="bg-cols" aria-hidden="true"></div>
+    <canvas class="bg-dots" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" aria-label="Home">
+                <img src="logo-white.png" alt="AW logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links mono" id="nav-links">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <div class="nav-item">
+                        <a href="index.html#work" class="nav-link active">Work<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="projects.html"><span>01.1</span>All projects</a>
+                            <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener"><span>01.2</span>GitHub repos</a>
+                        </div>
+                    </div>
+                    <div class="nav-item">
+                        <a href="index.html#profile" class="nav-link">Profile<span class="nav-plus" aria-hidden="true"></span></a>
+                        <div class="nav-sub">
+                            <a href="about.html"><span>02.1</span>About me</a>
+                            <a href="certificates.html"><span>02.2</span>Certifications</a>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+                    <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Light</span>
+                </button>
+                <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nb-label">Menu</span><span class="nb-icon" aria-hidden="true"><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link mono reveal" href="projects.html">← All projects</a>
+                <div class="page-head">
+                    <div class="section-title">
+                        <p class="section-num mono reveal"><b>03</b> / Project</p>
+                        <h1 class="display page-title mask"><span>SharePlate</span></h1>
+                    </div>
+                    <p class="mono reveal">DevOps · 2026<br><span class="accent">Team of 6</span></p>
+                </div>
+
+                <!-- Intro + main call to action -->
+                <div class="case-intro">
+                    <p class="lead reveal">A food-donation platform for Singapore, shipped by an automated pipeline. <span class="accent">I ran the cloud server and the containers.</span></p>
+                    <div class="case-cta reveal" style="--d:120ms">
+                        <a href="https://github.com/25039766-AmirBak/C270-DevOps-FinalProject" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+                        <p class="mono">Live server retired after the module</p>
+                    </div>
+                </div>
+
+                <!-- Main diagram -->
+                <div class="trigger case-shot">
+                    <a href="https://github.com/25039766-AmirBak/C270-DevOps-FinalProject" class="clip" target="_blank" rel="noopener" aria-label="SharePlate on GitHub">
+                        <img src="images/projects/shareplate-pipeline.jpg" alt="SharePlate pipeline: GitHub, then Jenkins (Trivy scans, tests, Docker images), then Ansible, then the DigitalOcean server running docker-compose with a React frontend on port 3000 and an Express backend on port 5000. The server and Compose file are marked as my part." width="2160" height="1350">
+                    </a>
+                </div>
+
+                <div class="about-grid case-grid">
+                    <div class="case-facts">
+                        <dl class="about-list">
+                            <dt class="mono reveal">My role</dt>
+                            <dd class="reveal"><strong>Orchestration Manager</strong> · cloud &amp; DevOps</dd>
+                            <dt class="mono reveal">Module</dt>
+                            <dd class="reveal">C270 DevOps · final project</dd>
+                            <dt class="mono reveal">Team</dt>
+                            <dd class="reveal">6 students · LaunchLab Team 1</dd>
+                            <dt class="mono reveal">Built with</dt>
+                            <dd class="reveal">DigitalOcean · Ubuntu · Docker Compose · Jenkins · Ansible · React · Express · Leaflet</dd>
+                            <dt class="mono reveal">Year</dt>
+                            <dd class="reveal">2026</dd>
+                        </dl>
+                    </div>
+
+                    <div class="bio">
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> The project</p>
+                            <p class="reveal">SharePlate connects people with <strong>surplus food</strong> to people who need it, with volunteers to collect it. It has a live map of donations, separate views for donors, beneficiaries and volunteers, and an AI assistant for food-safety questions.</p>
+                            <p class="reveal">The module was about <strong>DevOps</strong>: every change had to pass security scans and tests in Jenkins, then be deployed automatically to a real cloud server.</p>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> My part: the server and containers</p>
+                            <ul class="case-list reveal">
+                                <li>Set up the <strong>production server</strong>: an Ubuntu machine on DigitalOcean in the Singapore region</li>
+                                <li>Wrote the team's <strong>docker-compose.yml</strong>, which runs the React frontend and the Express backend together (shown below)</li>
+                                <li>Added the <strong>Jenkins SSH key</strong> to the server, so deployments run automatically without a password</li>
+                                <li>When deployments failed because Docker was missing on the server, found the cause and <strong>installed and checked Docker and Docker Compose</strong>, so the Ansible playbook could run</li>
+                                <li>Worked with the teammates running <strong>Jenkins</strong> and <strong>Ansible</strong> to get the whole path from commit to live working</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> The Compose file</p>
+                            <p class="reveal">The pipeline builds and scans images tagged with the commit, and <strong>IMAGE_TAG</strong> makes the server run exactly those scanned images. The backend starts first, both containers <strong>restart by themselves</strong> if they crash, and the database and AI keys come from a private <strong>.env</strong> file instead of the code.</p>
+<pre class="lang-code case-code reveal"><code><span class="line"><span class="c-c"># Alwin</span></span>
+<span class="line"><span class="c-k">services:</span></span>
+<span class="line">  <span class="c-c"># -----------------------------------------</span></span>
+<span class="line">  <span class="c-c"># SERVICE 1: The Express Node.js Backend</span></span>
+<span class="line">  <span class="c-c"># ----------------------------------------</span></span>
+<span class="line">  <span class="c-k">backend:</span></span>
+<span class="line">    <span class="c-k">image:</span> shareplate-backend:${IMAGE_TAG:-latest}</span>
+<span class="line">    <span class="c-k">build:</span></span>
+<span class="line">      <span class="c-k">context:</span> ./backend      <span class="c-c"># Tells Compose to look in the /backend folder for Ahmad&#x27;s Dockerfile</span></span>
+<span class="line">    <span class="c-k">container_name:</span> shareplate-backend</span>
+<span class="line">    <span class="c-k">ports:</span></span>
+<span class="line">      - &quot;5000:5000&quot;           <span class="c-c"># Maps your VM&#x27;s port 5000 to the container&#x27;s port 5000</span></span>
+<span class="line">    <span class="c-k">env_file:</span></span>
+<span class="line">      - ./backend/.env        <span class="c-c"># Securely injects your MongoDB URI and Gemini API key</span></span>
+<span class="line">    <span class="c-k">restart:</span> unless-stopped   <span class="c-c"># If the backend crashes, automatically restart it</span></span>
+<span class="line">  <span class="c-c"># ----------------------------------------</span></span>
+<span class="line">  <span class="c-c"># SERVICE 2: The React Frontend</span></span>
+<span class="line">  <span class="c-c"># ----------------------------------------</span></span>
+<span class="line">  <span class="c-k">frontend:</span></span>
+<span class="line">    <span class="c-k">image:</span> shareplate-frontend:${IMAGE_TAG:-latest}</span>
+<span class="line">    <span class="c-k">build:</span></span>
+<span class="line">      <span class="c-k">context:</span> ./frontend     <span class="c-c"># Tells Compose to look in the /frontend folder for Ahmad&#x27;s Dockerfile</span></span>
+<span class="line">    <span class="c-k">container_name:</span> shareplate-frontend</span>
+<span class="line">    <span class="c-k">ports:</span></span>
+<span class="line">      - &quot;3000:3000&quot;           <span class="c-c"># Maps your VM&#x27;s port 3000 to the container&#x27;s port 3000</span></span>
+<span class="line">    <span class="c-k">depends_on:</span></span>
+<span class="line">      - backend               <span class="c-c"># Ensures the backend boots up BEFORE the frontend</span></span>
+<span class="line">    <span class="c-k">restart:</span> unless-stopped   <span class="c-c"># Keeps the UI online even if the container restarts</span></span></code></pre>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> My part: the donation map</p>
+                            <p class="reveal">I also planned and built the <strong>interactive donation map</strong>. I chose Leaflet and OpenStreetMap because they're free with no billing setup, then built the map page and the address-to-location code:</p>
+                            <ul class="case-list reveal">
+                                <li>Turns typed addresses into map coordinates, using a <strong>built-in list of Singapore areas</strong> first and OpenStreetMap's Nominatim for everything else</li>
+                                <li>Shows the backend's live food listings as <strong>pins with popups</strong>, plus a search box to jump to an area</li>
+                                <li>Fixed pins disappearing, and pins hiding each other when two items share a location</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-block">
+                            <p class="mono reveal"><span class="accent">■</span> What I learned</p>
+                            <p class="reveal">How code actually gets from a laptop to a live server: containers, deployment keys, and why the server has to be ready before automation can use it. Working in a team of six also meant agreeing on who owns which part of the pipeline and testing the handovers between them.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map diagram -->
+                <div class="case-gallery case-gallery-one">
+                    <figure class="trigger">
+                        <div class="clip"><img src="images/projects/shareplate-map.jpg" alt="How the donation map works: a typed address is matched against a built-in list of Singapore areas or sent to OpenStreetMap, turned into coordinates, and shown as a pin with a popup on a Leaflet map" loading="lazy" width="2160" height="1350"></div>
+                        <figcaption class="mono">The donation map · how an address becomes a pin</figcaption>
+                    </figure>
+                </div>
+
+                <div class="case-cta case-cta-end reveal">
+                    <a href="https://github.com/25039766-AmirBak/C270-DevOps-FinalProject" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+                    <a href="projects.html" class="btn">All projects</a>
+                </div>
+
+                <a class="page-next reveal" href="projects.html">
+                    <span class="mono">Next page</span>
+                    <span class="display">All work →</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" aria-label="Home"><img src="logo-white.png" alt="AW logo"></a>
+                    <p>IT student at Republic Polytechnic, building full-stack web apps from the template to the database.</p>
+                </div>
+                <nav class="footer-col" aria-label="Sitemap">
+                    <p class="mono">Sitemap</p>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#work">Work</a>
+                    <a href="projects.html" class="sub">All projects</a>
+                    <a href="index.html#profile">Profile</a>
+                    <a href="about.html" class="sub">About me</a>
+                    <a href="certificates.html" class="sub">Certifications</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <div class="footer-col">
+                    <p class="mono">Elsewhere</p>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alwinwoon2000@gmail.com" target="_blank" rel="noopener">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/alwin-woon-726386360/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://github.com/Alwin-arch456" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="footer-col">
+                    <p class="mono">Local time</p>
+                    <p class="footer-clock"><span class="clock">--:--:--</span><small>SGT</small></p>
+                    <p class="mono">Singapore · GMT+8</p>
+                </div>
+            </div>
+            <p class="display footer-mark" aria-hidden="true">Alwin Woon<span class="accent">.</span></p>
+            <div class="footer-bar mono">
+                <span>© 2026 Alwin Woon</span>
+                <span>Hand-coded in HTML, CSS &amp; JS</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
